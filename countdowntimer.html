@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Timer</title>
+</head>
+<body>
+
+<h2>⏱ Countdown Timer</h2>
+
+<input type="number" id="seconds" placeholder="Enter seconds">
+<br><br>
+
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+
+<h1 id="display">0</h1>
+
+<script>
+let timeLeft;
+let timer;
+
+function startTimer() {
+    timeLeft = document.getElementById("seconds").value;
+
+    if (timeLeft <= 0) {
+        alert("Enter valid seconds!");
+        return;
+    }
+
+    document.getElementById("display").innerText = timeLeft;
+
+    timer = setInterval(function() {
+        timeLeft--;
+        document.getElementById("display").innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            alert("⏰ Time's up!");
+        }
+    }, 1000);
+}
+
+function resetTimer() {
+    clearInterval(timer);
+    document.getElementById("display").innerText = "0";
+    document.getElementById("seconds").value = "";
+}
+</script>
+
+</body>
+</html>
